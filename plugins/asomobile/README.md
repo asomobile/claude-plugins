@@ -1,6 +1,6 @@
 # ASOMobile plugin for Claude Code
 
-App Store and Google Play ASO data inside Claude: keyword traffic and competition, app indexing, competitors, top charts, reviews, Apple Search Ads, organic download estimates and Keyword Monitor. The plugin connects Claude Code to the official [ASOMobile MCP server](https://api.asomobile.net/mcp-server-for-ai-agents-2515048m0) (29 tools, one per public API method) and adds six ASO skills:
+App Store and Google Play ASO data inside Claude: keyword traffic and competition, app indexing, competitors, top charts, reviews, Apple Search Ads, organic download estimates and Keyword Monitor. The plugin connects Claude Code to the official [ASOMobile MCP server](https://api.asomobile.net/mcp-server-for-ai-agents-2515048m0) (30 tools: one per public API method plus a free app lookup by name) and adds six ASO skills:
 
 - `/asomobile:aso-keyword-research` — build or expand a semantic core for an app;
 - `/asomobile:aso-competitor-audit` — compare an app with its competitors and find keyword gaps;
@@ -11,30 +11,19 @@ App Store and Google Play ASO data inside Claude: keyword traffic and competitio
 
 Using Claude on the web, Desktop or mobile instead? Add the connector from the directory: [claude.ai/directory/asomobile](https://claude.ai/directory/asomobile).
 
-## Install
+## Setup
 
-```bash
-claude plugin marketplace add asomobile/claude-plugins
-claude plugin install asomobile@asomobile
-```
-
-Claude Code asks for your **ASOMobile API token** once. Get it in your account at [API Dashboard](https://app.asomobile.net/api-dashboard); API access is included in paid plans (see [Pricing](https://asomobile.net/en/pricing/)). The token is stored in the OS credential store and sent only to `https://mcp.asomobile.net/mcp`, which forwards it to the ASOMobile API. Every data call spends the API tokens of your plan exactly like a direct API request.
+Add the plugin from the plugin directory in Claude Code: find ASOMobile in the list and enable it. Claude Code asks for your **ASOMobile API token** once. Get it in your account at [API Dashboard](https://app.asomobile.net/api-dashboard); API access is included in paid plans (see [Pricing](https://asomobile.net/en/pricing/)). The token is kept in the credential store of your operating system and sent only to the ASOMobile MCP server, which forwards it to the ASOMobile API. Every data call spends the API tokens of your plan exactly like a direct API request.
 
 ## Try it
 
 - "Check the keyword *taxi* in the US App Store and build a semantic core around it."
 - "What do users complain about in Duolingo's recent App Store reviews?"
-- "Which keywords drive Spotify's organic installs on Google Play in the US?"
+- "Which keywords bring Spotify the most organic traffic on Google Play in the US?"
 - "Run a competitor audit for com.example.app on Google Play, US."
 - "Review the metadata of id284882215 for the UK store."
 
 Name an app or give its store id (`id284882215`, `com.example.app`): Claude finds the id by name when needed, and that lookup is free.
-
-## Update
-
-```bash
-claude plugin update asomobile@asomobile
-```
 
 ## Support
 
